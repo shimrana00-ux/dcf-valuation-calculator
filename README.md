@@ -1,17 +1,30 @@
-# Discounted Cash Flow Valuation
+# DCF Valuation Calculator
 
-A free, browser-based financial analysis tool built as part of the **Eleanor Ridge** independent product portfolio.
+**Free standalone Discounted Cash Flow valuation calculator** by [Eleanor Ridge](https://github.com/shimrana00-ux).
 
-## Live application
+Discount a multi-year free-cash-flow path and terminal value, then subtract net debt to estimate equity value per share.
 
-https://eleanor-ridge-strategies-engine.base44.app/portfolio/extra-apps/dcf-valuation-calculator/
+**Live tool:** [https://shimrana00-ux.github.io/dcf-valuation-calculator/](https://shimrana00-ux.github.io/dcf-valuation-calculator/)
 
-## Use
+## Method
 
-Open `index.html` in a modern browser. Inputs and calculations run locally in the browser. Review the on-page assumptions and educational limitations before interpreting outputs.
+```
+PV of explicit FCF + PV of terminal value − Net Debt = Equity Value
+Equity Value ÷ Diluted Shares = Value per Share
+```
 
-## Access
+Uses a simplified five-year unlevered DCF with Gordon growth terminal value.
 
-- No subscription or paywall.
-- No brokerage connection or trade execution.
-- Source repository: https://github.com/shimrana00-ux/dcf-valuation-calculator
+## Features
+- Instant scenario calculation
+- Clean modern dark UI
+- 100% client-side — no data leaves your browser
+
+## Disclaimer
+For educational purposes only. This is not financial advice. Results are highly sensitive to growth, discount rate, and terminal assumptions. Use normalized FCF, a defensible WACC, and scenario ranges. Never treat a single DCF output as a precise fair value.
+
+## License
+MIT — see [LICENSE](LICENSE)
+
+---
+Part of the [Eleanor Ridge](https://github.com/shimrana00-ux) free tools suite.
