@@ -1,1 +1,190 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discount a five-year free-cash-flow path and terminal value, then subtract net debt to estimate equity value per share. Free Eleanor Ridge financial tool."><meta name="theme-color" content="#07110e"><title>Discounted Cash Flow Valuation | Eleanor Ridge</title><style>:root{color-scheme:dark;--bg:#07110e;--panel:#0d1b16;--line:#1e3a2e;--muted:#a6b8ae;--text:#eef7f1;--accent:#9bd8b4;--gold:#d7bd7a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 500px at 5% -15%,#173d2c 0%,transparent 65%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(22px,5vw,64px) 20px 48px}.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}.eyebrow{display:inline-flex;border:1px solid #355c47;border-radius:999px;padding:6px 11px;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.045em;max-width:850px;margin:22px 0 14px}header p{max-width:740px;color:var(--muted);font-size:18px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:18px;margin-top:32px}.panel{background:linear-gradient(160deg,rgba(18,39,29,.96),rgba(10,23,18,.96));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 24px 70px #0004}.panel h2{margin:0 0 18px;font-size:19px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field label{display:block;color:#c8d9cf;font-size:13px;margin-bottom:7px}.field input{width:100%;background:#07130e;border:1px solid #31513f;border-radius:11px;padding:13px;color:white;font:inherit;font-variant-numeric:tabular-nums}.field input:focus{outline:2px solid var(--accent);outline-offset:2px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{border:1px solid #527b61;background:#c5e8d0;color:#10251a;border-radius:999px;padding:11px 18px;font:600 14px inherit;cursor:pointer}button.secondary{background:transparent;color:var(--text);border-color:#45614f}.results{display:grid;gap:12px}.metric{padding:17px;border:1px solid #2b4938;border-radius:15px;background:#08150f}.metric span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font-size:clamp(25px,3vw,34px);letter-spacing:-.03em;margin-top:5px;font-variant-numeric:tabular-nums}.note{margin-top:18px;border-left:3px solid var(--gold);padding:13px 16px;background:#d7bd7a10;color:#d8dfd9;font-size:14px}.detail{margin-top:18px;color:var(--muted);font-size:14px}.error{color:#ffc2a8;font-size:13px;min-height:20px;margin-top:10px}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;color:#83998c;font-size:13px}.footer a{color:var(--accent)}@media(max-width:760px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}</style></head><body><main><div class="brand">ELEANOR RIDGE / FINANCIAL TOOLS</div><header><a href="/portfolio/" style="color:var(--accent);font-size:13px">← App universe</a><br><span class="eyebrow">Intrinsic value scenario · Free tool</span><h1>Discounted Cash Flow Valuation</h1><p>Discount a five-year free-cash-flow path and terminal value, then subtract net debt to estimate equity value per share.</p></header><div class="layout"><section class="panel"><h2>Inputs and assumptions</h2><div class="fields"><div class="field"><label for="fcf">Current annual free cash flow ($)</label><input id="fcf" type="number" step="any" value="100000000" required></div><div class="field"><label for="growth">Annual FCF growth (%)</label><input id="growth" type="number" step="any" value="8" required></div><div class="field"><label for="discount">Discount rate / WACC (%)</label><input id="discount" type="number" step="any" value="10" required></div><div class="field"><label for="terminal">Terminal growth rate (%)</label><input id="terminal" type="number" step="any" value="3" required></div><div class="field"><label for="debt">Net debt ($)</label><input id="debt" type="number" step="any" value="200000000" required></div><div class="field"><label for="shares">Diluted shares outstanding</label><input id="shares" type="number" step="any" value="50000000" required></div></div><div class="error" id="error" role="alert" aria-live="polite"></div><div class="actions"><button id="calculate" type="button">Update analysis</button><button id="reset" type="button" class="secondary">Reset assumptions</button></div><div class="note">A simplified five-year unlevered DCF. Requires discount rate greater than terminal growth and positive shares. Results are highly sensitive to assumptions; use normalized FCF, appropriate WACC, a defensible terminal rate, and scenario ranges.</div></section><section class="panel"><h2>Calculated results</h2><div class="results"><div class="metric"><span>Present value of forecast FCF</span><strong id="out0">—</strong></div><div class="metric"><span>Implied equity value</span><strong id="out1">—</strong></div><div class="metric"><span>Implied value per share</span><strong id="out2">—</strong></div></div><p class="detail">Results update as inputs change. These are scenario estimates from the assumptions entered.</p></section></div><div class="footer"><span>Built by Eleanor Ridge · Advanced features unlocked</span><span>Educational analysis only · <a href="/research-catalog" style="color:var(--accent)">Research library</a></span></div></main><script>const fmt=(n,u)=>{if(!Number.isFinite(n))return '—';if(u==='money')return n.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:2});if(u==='score')return n.toFixed(1)+'/100';if(u==='x')return n.toFixed(2)+'x';return n.toFixed(2)+'%'};const showError=m=>document.getElementById('error').textContent=m;function calculate(){const v={'fcf':Number(document.getElementById('fcf').value),'growth':Number(document.getElementById('growth').value),'discount':Number(document.getElementById('discount').value),'terminal':Number(document.getElementById('terminal').value),'debt':Number(document.getElementById('debt').value),'shares':Number(document.getElementById('shares').value)};const {fcf,growth,discount,terminal,debt,shares}=v;if(!Number.isFinite(v.fcf)||v.fcf<0||!Number.isFinite(v.growth)||v.growth<0||!Number.isFinite(v.discount)||v.discount<0||!Number.isFinite(v.terminal)||v.terminal<0||!Number.isFinite(v.debt)||v.debt<0||!Number.isFinite(v.shares)||v.shares<0){showError('Enter valid non-negative numbers in every field.');return;}if(fcf<=0||shares<=0||discount<=terminal||terminal<=-100||growth<=-100||discount<=-100){showError('FCF and shares must be positive; discount rate must exceed terminal growth.');return;}const out=(()=>{let pv=0;for(let t=1;t<=5;t++)pv+=fcf*Math.pow(1+growth/100,t)/Math.pow(1+discount/100,t);const f5=fcf*Math.pow(1+growth/100,5),tv=f5*(1+terminal/100)/(discount/100-terminal/100),pvtv=tv/Math.pow(1+discount/100,5),equity=pv+pvtv-debt;return [pv,equity,equity/shares];})();document.getElementById('out0').textContent=fmt(out[0],'money');document.getElementById('out1').textContent=fmt(out[1],'money');document.getElementById('out2').textContent=fmt(out[2],'money');showError('');}document.getElementById('calculate').addEventListener('click',calculate);document.getElementById('reset').addEventListener('click',()=>{document.getElementById('fcf').value=100000000;document.getElementById('growth').value=8;document.getElementById('discount').value=10;document.getElementById('terminal').value=3;document.getElementById('debt').value=200000000;document.getElementById('shares').value=50000000;calculate()});document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calculate));calculate();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DCF Valuation Calculator — Eleanor Ridge</title>
+  <meta name="description" content="Free Discounted Cash Flow valuation calculator. Five-year FCF path + terminal value, equity value per share. Part of Eleanor Ridge — 200 free quantitative finance tools.">
+  <meta name="theme-color" content="#050d0a">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050d0a;--border:rgba(155,216,180,0.18);--border-strong:rgba(155,216,180,0.32);--text:#f0fdf4;--text-secondary:#a7d4b8;--text-muted:#6b9b7d;--accent:#7ee2a8;--accent-soft:rgba(126,226,168,0.12);--gold:#e8c87a;--gold-soft:rgba(232,200,122,0.15);--positive:#4ade80;--negative:#f87171;--radius-sm:10px;--radius:16px;--radius-lg:24px;--radius-full:9999px;--ease:cubic-bezier(0.22,1,0.36,1);--duration:220ms}
+    *,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100dvh;font-family:"Inter",system-ui,sans-serif;font-feature-settings:"ss01","cv11";background:radial-gradient(ellipse 90% 60% at 15% -15%,rgba(20,83,45,0.55),transparent 55%),radial-gradient(ellipse 70% 50% at 90% 10%,rgba(15,60,40,0.25),transparent 50%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+    main{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:48px 20px 80px}
+    .brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+    .brand::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    h1{font-size:clamp(2rem,5.5vw,3.15rem);font-weight:800;letter-spacing:-.038em;line-height:1.05;margin:0 0 12px;background:linear-gradient(135deg,#f0fdf4,#a7d4b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{font-size:1.05rem;color:var(--text-secondary);margin:0 0 36px;max-width:52ch}
+    .card{background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 26px;backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 24px 48px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+    .field{display:flex;flex-direction:column;gap:7px}
+    label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+    input[type=number]{width:100%;padding:14px 16px;font-size:1.125rem;font-weight:500;font-family:inherit;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:var(--radius-sm);outline:none;transition:border-color var(--duration) var(--ease),box-shadow var(--duration) var(--ease);-moz-appearance:textfield}
+    input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+    input[type=number]:hover{border-color:var(--border-strong)}input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .results{margin-top:28px;padding:24px;border-radius:var(--radius);background:linear-gradient(145deg,rgba(20,83,45,.55),rgba(5,13,10,.8));border:1px solid rgba(232,200,122,.35);display:grid;gap:16px}
+    .result-metrics{display:grid;grid-template-columns:1fr;gap:12px}
+    .metric{padding:14px 16px;background:rgba(0,0,0,.25);border-radius:12px;border:1px solid rgba(255,255,255,.06)}
+    .metric-label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+    .metric-value{font-size:1.35rem;font-weight:700;color:var(--accent)}
+    .metric-value.primary{font-size:clamp(1.8rem,5vw,2.4rem);color:var(--text)}
+    .insight{padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:.9rem;color:var(--text-secondary)}
+    .insight strong{color:var(--gold)}
+    .error{color:#fca5a5;font-size:.85rem;min-height:1.2em;margin-top:8px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    button{font-family:inherit;font-size:.9rem;font-weight:600;padding:11px 18px;border-radius:var(--radius-full);cursor:pointer;transition:all var(--duration) var(--ease);border:1px solid transparent}
+    .btn-reset{background:transparent;color:var(--gold);border-color:rgba(232,200,122,.45)}.btn-reset:hover{background:var(--gold-soft)}
+    .btn-copy{background:var(--accent-soft);color:var(--accent);border-color:rgba(126,226,168,.35)}.btn-copy:hover{background:rgba(126,226,168,.2)}.btn-copy.copied{color:var(--positive)}
+    .cross{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+    .cross a{padding:8px 14px;font-size:.85rem;font-weight:500;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border);border-radius:var(--radius-full);transition:all var(--duration) var(--ease)}
+    .cross a:hover{color:var(--accent);border-color:var(--border-strong);background:var(--accent-soft)}
+    .disclaimer{margin-top:22px;font-size:.82rem;color:var(--text-muted)}
+    footer{margin-top:48px;text-align:center;font-size:.8rem;color:var(--text-muted)}footer a{color:var(--accent);text-decoration:none;font-weight:500}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.card,header{animation:fadeUp .5s var(--ease) both}.card{animation-delay:.08s}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Eleanor Ridge</div>
+      <h1>DCF Valuation</h1>
+      <p class="subtitle">Five-year free-cash-flow path + terminal value. Subtract net debt for equity value per share.</p>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div class="field">
+          <label for="fcf">Current annual FCF ($)</label>
+          <input id="fcf" type="number" value="100000000" step="any" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="growth">FCF growth rate (%)</label>
+          <input id="growth" type="number" value="8" step="any" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="discount">Discount rate / WACC (%)</label>
+          <input id="discount" type="number" value="10" step="any" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="terminal">Terminal growth (%)</label>
+          <input id="terminal" type="number" value="3" step="any" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="debt">Net debt ($)</label>
+          <input id="debt" type="number" value="200000000" step="any" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="shares">Diluted shares</label>
+          <input id="shares" type="number" value="50000000" step="any" min="1" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="error" id="error" role="alert"></div>
+
+      <div class="results" role="status" aria-live="polite">
+        <div class="result-metrics">
+          <div class="metric">
+            <div class="metric-label">PV of forecast FCF</div>
+            <div class="metric-value" id="pv-fcf">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Implied equity value</div>
+            <div class="metric-value" id="equity">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Value per share</div>
+            <div class="metric-value primary" id="per-share">—</div>
+          </div>
+        </div>
+        <div class="insight" id="insight">
+          <strong>Insight:</strong> Enter assumptions to run the five-year DCF.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-reset" id="reset">Reset assumptions</button>
+        <button type="button" class="btn-copy" id="copy">Copy results</button>
+      </div>
+
+      <p class="disclaimer">For education only — not financial advice. Simplified unlevered five-year DCF. Highly sensitive to growth, WACC and terminal rate. Use normalized FCF and scenario analysis.</p>
+    </section>
+
+    <nav class="cross" aria-label="Related tools">
+      <a href="https://shimrana00-ux.github.io/wacc-calculator/">WACC</a>
+      <a href="https://shimrana00-ux.github.io/roic-calculator/">ROIC</a>
+      <a href="https://shimrana00-ux.github.io/reverse-dcf-implied-growth/">Reverse DCF</a>
+      <a href="https://shimrana00-ux.github.io/fin/">All 200 tools</a>
+    </nav>
+
+    <footer>
+      Free tool by <a href="https://github.com/shimrana00-ux">Eleanor Ridge</a> ·
+      <a href="https://github.com/shimrana00-ux/dcf-valuation-calculator">Source</a> · MIT License
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const $=id=>document.getElementById(id);
+      const n=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:NaN};
+      const defaults={fcf:"100000000",growth:"8",discount:"10",terminal:"3",debt:"200000000",shares:"50000000"};
+
+      function money(v){
+        if(!Number.isFinite(v)) return "—";
+        return v.toLocaleString(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0});
+      }
+
+      function calc(){
+        const fcf=n("fcf"), growth=n("growth"), discount=n("discount"), terminal=n("terminal"), debt=n("debt"), shares=n("shares");
+        const err=$("error");
+
+        if([fcf,growth,discount,terminal,debt,shares].some(v=>!Number.isFinite(v))){
+          err.textContent="Enter valid numbers in every field.";
+          return;
+        }
+        if(fcf<=0||shares<=0){
+          err.textContent="FCF and shares must be positive.";
+          return;
+        }
+        if(discount<=terminal){
+          err.textContent="Discount rate must be greater than terminal growth.";
+          return;
+        }
+        err.textContent="";
+
+        let pv=0;
+        for(let t=1;t<=5;t++){
+          pv += fcf * Math.pow(1+growth/100,t) / Math.pow(1+discount/100,t);
+        }
+        const f5 = fcf * Math.pow(1+growth/100,5);
+        const tv = f5 * (1+terminal/100) / (discount/100 - terminal/100);
+        const pvtv = tv / Math.pow(1+discount/100,5);
+        const equity = pv + pvtv - debt;
+        const perShare = equity / shares;
+
+        $("pv-fcf").textContent = money(pv);
+        $("equity").textContent = money(equity);
+        $("per-share").textContent = money(perShare);
+
+        let msg="";
+        if(perShare>0) msg="<strong>Insight:</strong> Positive equity value under these assumptions. Stress-test growth and WACC — small changes move the number a lot.";
+        else msg="<strong>Insight:</strong> Negative or zero equity value. Check if growth is too low, WACC too high, or net debt too large relative to FCF.";
+        $("insight").innerHTML=msg;
+      }
+
+      ["fcf","growth","discount","terminal","debt","shares"].forEach(id=>$(id).addEventListener("input",calc));
+      $("reset").onclick=()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);calc()};
+      $("copy").onclick=async()=>{
+        const t=[`PV of forecast FCF: ${$("pv-fcf").textContent}`,`Implied equity value: ${$("equity").textContent}`,`Value per share: ${$("per-share").textContent}`].join("\n");
+        try{await navigator.clipboard.writeText(t);const b=$("copy");b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy results";b.classList.remove("copied")},1600)}catch(e){}
+      };
+      calc();
+    })();
+  </script>
+</body>
+</html>
