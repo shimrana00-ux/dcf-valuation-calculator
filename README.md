@@ -1,48 +1,46 @@
 # DCF Valuation Calculator
 
-**Five-year free-cash-flow path + terminal value → equity value per share.**
+**Estimate equity value per share using a five-year unlevered free-cash-flow forecast and a Gordon growth terminal value.**
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-16a34a?style=for-the-badge)](https://shimrana00-ux.github.io/dcf-valuation-calculator/)
-[![Free](https://img.shields.io/badge/Free-Forever-0b3d2e?style=for-the-badge)](https://shimrana00-ux.github.io/dcf-valuation-calculator/)
+[![Free](https://img.shields.io/badge/Free-Open%20Access-0b3d2e?style=for-the-badge)](https://shimrana00-ux.github.io/dcf-valuation-calculator/)
 [![MIT](https://img.shields.io/badge/License-MIT-111827?style=for-the-badge)](LICENSE)
 
-**[▶ Open the live tool](https://shimrana00-ux.github.io/dcf-valuation-calculator/)**
+**[▶ Open the live calculator](https://shimrana00-ux.github.io/dcf-valuation-calculator/)**
 
----
+## Inputs
 
-## What it does
+- Current annual free cash flow
+- Annual FCF growth rate
+- Discount rate / WACC
+- Terminal growth rate
+- Net debt
+- Diluted shares outstanding
 
-Runs a simplified **unlevered five-year DCF**:
+## Calculation
 
-```
-PV of explicit FCF + PV of terminal value − Net Debt = Equity Value
-Equity Value ÷ Diluted Shares = Value per Share
-```
+The tool forecasts five annual FCF amounts, discounts each to present value, estimates terminal value using the Gordon growth formula, discounts terminal value, subtracts net debt, and divides by diluted shares.
 
-Terminal value uses the Gordon growth model. Discount rate should exceed terminal growth.
+`Equity value = PV(forecast FCF) + PV(terminal value) − net debt`
 
----
+`Value per share = equity value ÷ diluted shares`
 
-## Features
+The discount rate must exceed terminal growth. FCF and diluted shares must be positive.
 
-- Live PV of forecast FCF, equity value, and per-share value
-- Input validation (discount > terminal, positive FCF/shares)
-- Contextual insight line
-- Reset + Copy results
-- Design System V3 UI
+## Limitations
 
----
+This is a simplified unlevered DCF, not a full valuation model. It does not separately model working capital, capex, taxes, changing margins, stock-based compensation, dilution over time, leases, minority interests, or multi-stage terminal scenarios. Results are highly sensitive to WACC, terminal growth, and normalized FCF. Use scenarios and compare with other valuation methods.
+
+## Run locally
+
+Open `index.html` in a modern browser. No account or API key is required.
 
 ## Part of Eleanor Ridge
 
-One of **200 free quantitative finance tools**.  
-→ [Browse the full catalog](https://shimrana00-ux.github.io/fin/)  
-→ [Related: WACC](https://shimrana00-ux.github.io/wacc-calculator/) · [ROIC](https://shimrana00-ux.github.io/roic-calculator/)
-
-## Disclaimer
-
-For education only. Highly sensitive to growth, WACC and terminal assumptions. Use normalized FCF and scenario ranges. Not financial advice.
+Browse the [Eleanor Ridge portfolio](https://shimrana00-ux.github.io/apex-stack/portfolio/) and related tools: [WACC Calculator](https://shimrana00-ux.github.io/wacc-calculator/), [ROIC Calculator](https://shimrana00-ux.github.io/roic-calculator/), and [Reverse DCF](https://shimrana00-ux.github.io/reverse-dcf-implied-growth/).
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
+
+For education only; not investment advice.
