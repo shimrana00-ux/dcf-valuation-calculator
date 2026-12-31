@@ -1,30 +1,48 @@
 # DCF Valuation Calculator
 
-**Free standalone Discounted Cash Flow valuation calculator** by [Eleanor Ridge](https://github.com/shimrana00-ux).
+**Five-year free-cash-flow path + terminal value → equity value per share.**
 
-Discount a multi-year free-cash-flow path and terminal value, then subtract net debt to estimate equity value per share.
+[![Live Demo](https://img.shields.io/badge/Live-Demo-16a34a?style=for-the-badge)](https://shimrana00-ux.github.io/dcf-valuation-calculator/)
+[![Free](https://img.shields.io/badge/Free-Forever-0b3d2e?style=for-the-badge)](https://shimrana00-ux.github.io/dcf-valuation-calculator/)
+[![MIT](https://img.shields.io/badge/License-MIT-111827?style=for-the-badge)](LICENSE)
 
-**Live tool:** [https://shimrana00-ux.github.io/dcf-valuation-calculator/](https://shimrana00-ux.github.io/dcf-valuation-calculator/)
+**[▶ Open the live tool](https://shimrana00-ux.github.io/dcf-valuation-calculator/)**
 
-## Method
+---
+
+## What it does
+
+Runs a simplified **unlevered five-year DCF**:
 
 ```
 PV of explicit FCF + PV of terminal value − Net Debt = Equity Value
 Equity Value ÷ Diluted Shares = Value per Share
 ```
 
-Uses a simplified five-year unlevered DCF with Gordon growth terminal value.
-
-## Features
-- Instant scenario calculation
-- Clean modern dark UI
-- 100% client-side — no data leaves your browser
-
-## Disclaimer
-For educational purposes only. This is not financial advice. Results are highly sensitive to growth, discount rate, and terminal assumptions. Use normalized FCF, a defensible WACC, and scenario ranges. Never treat a single DCF output as a precise fair value.
-
-## License
-MIT — see [LICENSE](LICENSE)
+Terminal value uses the Gordon growth model. Discount rate should exceed terminal growth.
 
 ---
-Part of the [Eleanor Ridge](https://github.com/shimrana00-ux) free tools suite.
+
+## Features
+
+- Live PV of forecast FCF, equity value, and per-share value
+- Input validation (discount > terminal, positive FCF/shares)
+- Contextual insight line
+- Reset + Copy results
+- Design System V3 UI
+
+---
+
+## Part of Eleanor Ridge
+
+One of **200 free quantitative finance tools**.  
+→ [Browse the full catalog](https://shimrana00-ux.github.io/fin/)  
+→ [Related: WACC](https://shimrana00-ux.github.io/wacc-calculator/) · [ROIC](https://shimrana00-ux.github.io/roic-calculator/)
+
+## Disclaimer
+
+For education only. Highly sensitive to growth, WACC and terminal assumptions. Use normalized FCF and scenario ranges. Not financial advice.
+
+## License
+
+MIT
